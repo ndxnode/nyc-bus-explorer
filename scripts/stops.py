@@ -1,8 +1,9 @@
 """Monthly, direction-specific APC boarding estimates. Keep missing samples separate."""
 
-from concurrent.futures import ThreadPoolExecutor
 import csv
-from fetch import CACHE, START, END, soda
+from concurrent.futures import ThreadPoolExecutor
+
+from fetch import CACHE, END, START, soda
 
 
 def stop_totals(chunk):

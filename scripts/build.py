@@ -1,16 +1,16 @@
 """Build per-route JSON and the citywide comparison cube from the cached slices."""
 
-from collections import defaultdict
 import csv
-from datetime import timedelta
 import hashlib
 import json
 import re
+from collections import defaultdict
+from datetime import timedelta
+from pathlib import Path
 
 import duckdb
-
-from fetch import CACHE, START, END, FEEDS, PERFORMANCE
-from schedules import canonical, save, DATA, DATES
+from fetch import CACHE, END, FEEDS, PERFORMANCE, START
+from schedules import DATA, DATES, canonical, save
 
 MONTHS = sorted({(START + timedelta(days=i)).strftime("%Y-%m") for i in range((END - START).days)})
 DURATION = (END - START).days * 24
@@ -40,7 +40,9 @@ def enrich(routes):
             .replace(" Sbs Vis Woodhaven/Cross Bay", "")
             .replace("Bklyn", "Brooklyn")
         )
-        info["via"] = re.sub(r"^via ", "via ", info["via"], flags=re.I).replace("Bklyn", "Brooklyn")
+        info["via"] = re.sub(r"^via ", "via ", info["via"], flags=re.IGNORECASE).replace(
+            "Bklyn", "Brooklyn"
+        )
         if rid == "Q70-SBS":
             info["fare"] = None
         elif rid in ("Q52-SBS", "Q53-SBS"):
@@ -93,7 +95,7 @@ def main():
     db = duckdb.connect(config={"threads": 4, "memory_limit": "2400MB"})
     db.execute("CREATE TEMP TABLE catalog (id VARCHAR PRIMARY KEY)")
     db.executemany("INSERT INTO catalog VALUES (?)", [(k,) for k in routes])
-    db.execute(open("scripts/rollup.sql").read())
+    db.execute(Path("scripts/rollup.sql").read_text())
 
     raw, collapsed, clocks, invalid = db.execute("""
         SELECT sum(raw_rows),count(*),count(distinct ts),

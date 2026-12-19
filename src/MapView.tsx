@@ -16,6 +16,7 @@ import type { GeoJSONSource, Map as MapGL, Marker as GLMarker } from 'maplibre-g
 import type { FeatureCollection, LineString, Point as GeoPoint } from 'geojson'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
+import LocalMap from './LocalMap'
 import { streetStyle } from './mapStyle'
 import { useApp } from './context'
 import { useData } from './data'
@@ -194,6 +195,11 @@ export default function MapView({
   const [plain, setPlain] = useState(false)
   const network = useData<Network>(layer === 'network' ? 'network' : null)
   const [level, setLevel] = useState(1)
+  const [centerKey, recenter] = useState(0)
+  const localMode = fallback || plain
+  useEffect(() => {
+    setLevel(1)
+  }, [pattern, layer])
   const [initialized, setInitialized] = useState(false)
   const live = useRef({ change, page, selection, route, notify })
   live.current = { change, page, selection, route, notify }
@@ -542,6 +548,7 @@ export default function MapView({
   }, [expanded])
   const reset = () => {
     setLevel(1)
+    recenter((n) => n + 1)
     if (ready && layer === 'network') {
       city(ready, true)
       return
@@ -561,13 +568,14 @@ export default function MapView({
       aria-label={route.label + ' route map'}
       ref={root}
     >
-      <div className="map-host" ref={host} />
-      {fallback && (
-        <SimpleMap
+      <div className="map-host" ref={host} inert={localMode} />
+      {localMode && (
+        <LocalMap
+          key={centerKey}
           selection={selection}
           focusStop={focusStop}
           level={level}
-          network={network.data}
+          segments={segments}
           goRoute={goRoute}
           values={values}
         />
@@ -612,9 +620,7 @@ export default function MapView({
           {expanded ? <Minimize /> : <Expand />}
         </IconButton>
       </div>
-      {(plain || fallback) && (
-        <div className="map-status">Street map unavailable · showing route geometry</div>
-      )}
+      {(plain || fallback) && <div className="map-status">Simplified map · NYC Open Data</div>}
       <div className="map-tools">
         <IconButton
           className="float"
@@ -627,7 +633,7 @@ export default function MapView({
           <IconButton
             label="Zoom in"
             onClick={() =>
-              fallback
+              localMode
                 ? setLevel((l) => Math.min(l * 1.4, 9))
                 : ready?.map.zoomIn({ duration: motion() / 2 })
             }
@@ -637,7 +643,7 @@ export default function MapView({
           <IconButton
             label="Zoom out"
             onClick={() =>
-              fallback
+              localMode
                 ? setLevel((l) => Math.max(l / 1.4, 0.35))
                 : ready?.map.zoomOut({ duration: motion() / 2 })
             }
@@ -714,91 +720,5 @@ export default function MapView({
         </a>
       </div>
     </section>
-  )
-}
-
-function SimpleMap({
-  selection,
-  focusStop,
-  level,
-  network,
-  goRoute,
-  values,
-}: {
-  selection: Selection
-  focusStop: (sid: number) => void
-  level: number
-  network?: Network
-  goRoute: (id: string) => void
-  values: number[]
-}) {
-  const { page } = useApp()
-  const [land, setLand] = useState<Point[][][]>([])
-  useEffect(() => {
-    fetch('./data/land.geojson')
-      .then((r) => r.json())
-      .then((v) => setLand(v.coordinates))
-      .catch(() => {})
-  }, [])
-  const project = ([lng, lat]: Point) => [(lng + 74) * 758, -(lat - 40.7) * 1000] as Point
-  const line = selection.pattern.line.map(project)
-  const xs = line.map(([x]) => x),
-    ys = line.map(([, y]) => y)
-  const minX = Math.min(...xs),
-    maxX = Math.max(...xs),
-    minY = Math.min(...ys),
-    maxY = Math.max(...ys)
-  const dx = (Math.max(1, maxX - minX) * 1.4) / level,
-    dy = (Math.max(1, maxY - minY) * 1.5) / level
-  const [cx, cy] = selection.stop
-    ? project(pos(selection, selection.stop))
-    : [(maxX + minX) / 2, (maxY + minY) / 2]
-  const r = Math.max(dx, dy) / 142
-  return (
-    <svg className="simple-map" viewBox={[cx - dx / 2, cy - dy / 2, dx, dy].join(' ')}>
-      {land.map(([p], i) => (
-        <polygon
-          key={i}
-          points={p.map(project).join(' ')}
-          fill="#f1f1ed"
-          stroke="white"
-          strokeWidth={r / 5}
-        />
-      ))}
-      {network &&
-        Object.entries(network).map(([id, paths]) =>
-          paths.map((path, i) => (
-            <polyline
-              key={id + i}
-              points={path.map(project).join(' ')}
-              fill="none"
-              stroke="#73829f"
-              strokeWidth={r * 0.35}
-              onClick={() => goRoute(id)}
-            />
-          )),
-        )}
-      <polyline points={line.join(' ')} fill="none" stroke={blue} strokeWidth={r} />
-      {selection.pattern.order.map((sid, i) => {
-        const [x, y] = project(pos(selection, sid))
-        const active = selection.stop === sid
-        const size =
-          page.layer === 'boardings'
-            ? Math.sqrt((values[i] || 0) / Math.max(1, ...values.map((v) => v || 0))) * 2 + 0.5
-            : 1
-        return (
-          <circle
-            key={i}
-            cx={x}
-            cy={y}
-            r={r * (active ? 1.6 : size)}
-            fill={active ? '#16223a' : page.layer === 'boardings' ? '#fb8733' : 'white'}
-            stroke={blue}
-            strokeWidth={r * 0.45}
-            onClick={() => focusStop(sid)}
-          />
-        )
-      })}
-    </svg>
   )
 }

@@ -1,18 +1,17 @@
 """Derive paths, stops and three reference timetables from the MTA static feeds."""
 
-from collections import Counter, defaultdict
 import csv
-from datetime import datetime
-from itertools import groupby
-from io import TextIOWrapper
 import json
-from pathlib import Path
 import re
+from collections import Counter, defaultdict
+from datetime import datetime
+from io import TextIOWrapper
+from itertools import groupby
+from pathlib import Path
 from zipfile import ZipFile
 
-from shapely.geometry import LineString
-
 from fetch import CACHE, FEEDS
+from shapely.geometry import LineString
 
 # Non-holiday Tuesday and the following weekend, within the last complete month.
 DATES = ["20261117", "20261121", "20261122"]
@@ -51,8 +50,8 @@ def services(archive):
 
 
 def title(name):
-    name = re.sub(r"^\+?SELECT BUS( SERVICE)?\s*", "", name, flags=re.I)
-    name = re.split(r"\s+via\s+", name, flags=re.I)[0]
+    name = re.sub(r"^\+?SELECT BUS( SERVICE)?\s*", "", name, flags=re.IGNORECASE)
+    name = re.split(r"\s+via\s+", name, flags=re.IGNORECASE)[0]
     return re.sub(
         r"\b(Jfk|Lga|Lirr|Nyc|Sbs|Un|Si|Qcc|Bmcc|Csi|Nyu|Lga|Dumbo|Jfk|Fdr|Wtc|Bcc)\b",
         lambda m: m[0].upper(),
@@ -117,7 +116,7 @@ def read_feed(key):
                     # final arrival has no onward departure on this trip.
                     if i == len(visits) - 1 or row[5] == "1":
                         continue
-                    h, m, s = map(int, row[2].split(":"))
+                    h, m, _ = map(int, row[2].split(":"))
                     for day in days:
                         board[day].append(h * 60 + m)
         assert seen == set(trips), f"Unlinked trips in {key}"
@@ -131,7 +130,7 @@ def read_feed(key):
                 "title": info["route_long_name"]
                 .replace(" - ", " – ")
                 .replace(" -spring", " – Spring"),
-                "via": re.sub(r"^Select Bus Service ", "", info["route_desc"], flags=re.I),
+                "via": re.sub(r"^Select Bus Service ", "", info["route_desc"], flags=re.IGNORECASE),
             }
             line = {"directions": [], "stops": {}}
             timetable = {}

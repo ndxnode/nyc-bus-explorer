@@ -1,9 +1,10 @@
 """Simplified land polygons for the local map fallback."""
 
 import json
-from shapely.geometry import shape
+
 from fetch import CACHE, fetch
 from schedules import DATA, save
+from shapely.geometry import shape
 
 if __name__ == "__main__":
     path = CACHE / "borough.geojson"

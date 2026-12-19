@@ -325,3 +325,15 @@
     color: var(--primary);
   }
 }
+
+.simple-map {
+  user-select: none;
+  cursor: grab;
+  touch-action: none;
+}
+.simple-map:active {
+  cursor: grabbing;
+}
+.map-host[inert] {
+  visibility: hidden;
+}

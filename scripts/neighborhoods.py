@@ -4,12 +4,11 @@ import json
 import re
 from collections import defaultdict
 
-from shapely import STRtree, Point
-from shapely.geometry import shape
-from shapely.ops import polylabel
-
 from fetch import CACHE, fetch
 from schedules import DATA, save
+from shapely import Point, STRtree
+from shapely.geometry import shape
+from shapely.ops import polylabel
 
 
 def main():
@@ -22,6 +21,7 @@ def main():
     used = defaultdict(set)
     codes = {}
     labels = []
+    greens = []
     for poly, p in zip(polygons, properties):
         code, name = p["nta2020"], p["ntaname"]
         codes[code] = name
@@ -40,6 +40,10 @@ def main():
             continue
         # Use a point inside the largest connected part of the area for map text.
         part = max(poly.geoms, key=lambda p: p.area)
+        if park:
+            greens.append(
+                [[round(x, 5), round(y, 5)] for x, y in part.simplify(0.0001).exterior.coords]
+            )
         loc = polylabel(part, tolerance=0.0004)
         short = re.sub(r" \((North|South|East|West|Central)\)", "", name)
         if len(short) > 20 and "-" in short and not short.startswith(("Bedford-", "Co-op")):
@@ -53,10 +57,11 @@ def main():
         )
     for id in json.loads((CACHE / "catalog.json").read_text()):
         stops = json.loads((DATA / "routes" / f"{id}.json").read_text())["stops"]
-        for sid, (_, x, y) in stops.items():
+        for _, x, y in stops.values():
             indices = tree.query(Point(x, y), predicate="intersects")
             for n in indices:
                 used[id].add(properties[n]["nta2020"])
+    save(DATA / "greens.json", greens)
     save(DATA / "areas.geojson", {"type": "FeatureCollection", "features": labels})
     save(
         CACHE / "neighborhoods.json",

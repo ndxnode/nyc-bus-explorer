@@ -1,10 +1,10 @@
 """Cross-check the published October curves using a different SODA grouping."""
 
-from collections import Counter
 import csv
-from datetime import date
 import io
 import json
+from collections import Counter
+from datetime import date
 from pathlib import Path
 
 import requests

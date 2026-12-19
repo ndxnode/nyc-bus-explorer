@@ -1,6 +1,7 @@
 """Get monthly speeds between MTA timepoints at a consistent reporting grain."""
 
 from concurrent.futures import ThreadPoolExecutor
+
 from build import MONTHS
 from fetch import soda
 
