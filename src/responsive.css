@@ -1,0 +1,905 @@
+@media (max-width: 1220px) {
+  .main-header {
+    gap: 32px;
+  }
+  .main-header nav {
+    gap: 22px;
+  }
+  .header-right,
+  .desktop-date {
+    gap: 16px;
+  }
+  .main-header nav button {
+    font-size: 13.5px;
+  }
+  .main-header .guide-btn span {
+    display: none;
+  }
+  .metrics > div + div {
+    padding-left: 18px;
+  }
+  .insight {
+    font-size: 13px;
+  }
+}
+@media (max-width: 1090px) {
+  .brand {
+    font-size: 19px;
+    gap: 9px;
+  }
+  .brand img {
+    width: 35px;
+    height: 35px;
+  }
+  .main-header {
+    gap: 26px;
+  }
+  .main-header nav {
+    gap: 18px;
+  }
+  .main-header nav button {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .desktop-date:after {
+    display: none;
+  }
+  .header-right {
+    gap: 12px;
+  }
+  .share.btn {
+    min-width: 40px;
+    padding: 0;
+  }
+  .share span {
+    display: none;
+  }
+  .period.btn {
+    font-size: 12px;
+    gap: 7px;
+  }
+  .hide-md {
+    display: none;
+  }
+  .map-bottom,
+  .map-top {
+    left: 17px;
+  }
+  .map-top,
+  .map-tools {
+    right: 17px;
+  }
+  .map-top {
+    top: 17px;
+  }
+  .map-tools,
+  .map-bottom {
+    bottom: 32px;
+  }
+  .map-layers button {
+    font-size: 12px;
+    gap: 5px;
+    padding-inline: 10px;
+  }
+  .map-label:not(.tag) span {
+    max-width: 148px;
+    font-size: 12px;
+  }
+  .tabs {
+    gap: 26px;
+  }
+  .map-credit {
+    font-size: 9px;
+  }
+}
+@media (min-width: 831px) and (max-width: 960px) {
+  :root {
+    --panel: 416px;
+    --pad: 20px;
+  }
+  .desktop-date {
+    display: none;
+  }
+  .mobile-date {
+    display: flex;
+    margin: 15px var(--pad) 0;
+  }
+  .main-header .guide-btn span {
+    display: inline;
+  }
+  .main-header {
+    gap: 32px;
+  }
+  .tabs {
+    gap: 20px;
+  }
+  .metrics > div + div {
+    padding-left: 12px;
+  }
+  .metrics span {
+    font-size: 11.75px;
+    gap: 4px;
+  }
+  .map-bottom {
+    left: 12px;
+  }
+  .map-tools {
+    right: 12px;
+  }
+  .map-layers button {
+    padding-inline: 8px;
+  }
+  .map-layers button svg {
+    display: none;
+  }
+  .chart-meta {
+    font-size: 12px;
+  }
+  .legend {
+    gap: 10px;
+    font-size: 11.5px;
+  }
+}
+@media (max-width: 830px) {
+  :root {
+    --pad: 22px;
+    --head: 60px;
+    --bottom: calc(59px + env(safe-area-inset-bottom));
+  }
+  body {
+    padding-bottom: var(--bottom);
+  }
+  .main-header {
+    height: var(--head);
+    gap: 12px;
+  }
+  .brand {
+    font-size: 20px;
+  }
+  .main-header nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 5;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    height: var(--bottom);
+    padding: 0 0 env(safe-area-inset-bottom);
+    background: white;
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -2px 12px #23314908;
+  }
+  .main-header nav button {
+    font-size: 11.5px;
+    gap: 4px;
+    flex-direction: column;
+  }
+  .main-header nav button svg {
+    width: 20px;
+    height: 20px;
+  }
+  .main-header nav button[aria-current]::after {
+    display: none;
+  }
+  .header-right {
+    gap: 10px;
+  }
+  .main-header .guide-btn {
+    width: 40px;
+  }
+  .share.btn {
+    min-height: 36px;
+    min-width: 36px;
+  }
+  .desktop-date {
+    display: none;
+  }
+  .explorer {
+    display: flex;
+    height: auto;
+    flex-direction: column;
+  }
+  .info {
+    display: contents;
+  }
+  .intro {
+    order: 1;
+    padding-bottom: 16px;
+  }
+  .search-row {
+    padding: 15px 0 18px;
+  }
+  .search-open {
+    height: 44px;
+    font-size: 14px;
+  }
+  .search-open kbd {
+    display: none;
+  }
+  .route-meta {
+    gap: 10px;
+  }
+  .route-meta .icon-button {
+    margin-right: 0;
+  }
+  .route-chip {
+    font-size: 16px;
+    min-height: 32px;
+    padding: 4px 10px;
+  }
+  .intro h1 {
+    margin: 9px 0 4px;
+    font-size: 24px;
+  }
+  .via {
+    font-size: 13px;
+  }
+  .map-zone {
+    order: 2;
+    width: 100%;
+    height: clamp(252px, 35svh, 375px);
+  }
+  .map-zone.expanded {
+    height: 100dvh;
+  }
+  .analysis {
+    order: 3;
+    min-width: 0;
+  }
+  .tabs {
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 0;
+  }
+  .mobile-date {
+    display: flex;
+    padding: 17px var(--pad) 0;
+  }
+  .mobile-date .period {
+    height: 33px;
+    min-height: 33px;
+  }
+  .metrics {
+    padding: 19px 0 21px;
+  }
+  .metrics > div + div {
+    padding-left: 5vw;
+  }
+  .map-zone:not(.expanded) .map-top {
+    inset: 11px 12px auto 12px;
+  }
+  .map-zone:not(.expanded) .map-dir {
+    font-size: 11.5px;
+    padding: 0 9px;
+    gap: 6px;
+    max-width: 55%;
+    height: 36px;
+  }
+  .map-zone:not(.expanded) .map-dir svg {
+    width: 14px;
+    height: 14px;
+    margin-left: 0;
+  }
+  .map-zone:not(.expanded) .map-top .icon-button,
+  .map-zone:not(.expanded) .map-tools .icon-button {
+    height: 36px;
+    width: 36px;
+  }
+  .map-zone:not(.expanded) .map-tools {
+    right: 12px;
+    bottom: 26px;
+    gap: 7px;
+  }
+  .map-zone:not(.expanded) .map-tools > div:after {
+    left: 7px;
+    right: 7px;
+  }
+  .map-zone:not(.expanded) .map-bottom {
+    bottom: 24px;
+    left: 12px;
+    gap: 6px;
+  }
+  .map-zone:not(.expanded) .map-layers {
+    gap: 1px;
+    padding: 3px;
+  }
+  .map-zone:not(.expanded) .map-layers button {
+    font-size: 11px;
+    height: 31px;
+    padding: 0 9px;
+  }
+  .map-zone:not(.expanded) .map-label:not(.tag) span {
+    font-size: 10px;
+    padding: 5px 6px;
+    max-width: 115px;
+    border-radius: 5px;
+  }
+  .map-zone:not(.expanded) .map-label:not(.tag):before {
+    width: 7px;
+    height: 7px;
+    border-width: 3px;
+  }
+  .map-zone:not(.expanded) .map-label.tag span {
+    font-size: 10px;
+    padding: 3px 6px;
+  }
+  .map-zone:not(.expanded) .map-status {
+    font-size: 10px;
+    left: 10px;
+    top: 51px;
+    padding: 4px 8px;
+  }
+  .map-zone:not(.expanded) .map-key {
+    font-size: 11px;
+    padding: 6px 8px;
+  }
+  .map-zone:not(.expanded) .stop-card {
+    left: 11px;
+    bottom: 20px;
+    max-width: calc(100% - 74px);
+    padding: 9px 13px 6px;
+  }
+  .map-zone:not(.expanded) .stop-card h3 {
+    font-size: 14px;
+    font-family: Inter, sans-serif;
+    letter-spacing: -0.01em;
+    margin: 1px 0 4px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .map-zone:not(.expanded) .stop-card p {
+    font-size: 12px;
+  }
+  .map-zone:not(.expanded) .stop-card .link-btn {
+    margin-top: 0;
+    font-size: 12px;
+  }
+  .map-zone:not(.expanded) .stop-card .connections {
+    margin-top: 3px;
+  }
+  .map-zone:not(.expanded) .stop-card .connections button {
+    min-height: 26px;
+  }
+  .map-zone:not(.expanded) .stop-card .route-chip {
+    font-size: 11px;
+    min-height: 22px;
+  }
+  .toast {
+    bottom: calc(var(--bottom) + 12px);
+    max-width: 92vw;
+    width: max-content;
+    text-align: center;
+  }
+  .report {
+    padding-top: 26px;
+    padding-bottom: 35px;
+  }
+  .report-title {
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 19px;
+    flex-wrap: wrap;
+  }
+  .report-title h1 {
+    font-size: 27px;
+  }
+  .report-title p {
+    font-size: 13px;
+  }
+  .rank-panel {
+    padding: 14px;
+  }
+  .rank-panel .toolbar {
+    gap: 8px;
+  }
+  .toolbar .pick {
+    font-size: 12px;
+    padding: 0 9px;
+    gap: 7px;
+  }
+  .bar-cell {
+    min-width: 116px;
+  }
+  .ranking-table td,
+  .ranking-table th {
+    padding-inline: 8px;
+  }
+  .ranking-table td:first-child,
+  .ranking-table th:first-child {
+    padding-left: 10px;
+    width: 40px;
+  }
+  .rank-route {
+    font-size: 12px;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .rank-route .route-chip {
+    min-width: 50px;
+  }
+  .rank-route span:last-child {
+    max-width: 200px;
+  }
+  .compare-choices {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+  .choice,
+  .add-choice {
+    min-height: 49px;
+    padding: 4px 12px;
+  }
+  .choice-main {
+    min-height: 41px;
+  }
+  .compare-chart {
+    padding: 15px 16px 19px;
+  }
+  .compare-table :is(td, th) {
+    padding: 10px 12px;
+  }
+  .compare-last {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .search-bar input,
+  .small-search input,
+  .input,
+  .date-field input,
+  .pick select {
+    font-size: 16px;
+  }
+  .date-field input {
+    width: 142px;
+  }
+}
+@media (max-width: 540px) {
+  :root {
+    --pad: 17px;
+  }
+  .header-right {
+    gap: 5px;
+  }
+  .brand {
+    font-size: 18.5px;
+  }
+  .brand img {
+    width: 33px;
+    height: 33px;
+  }
+  .route-type {
+    font-size: 12px;
+    gap: 7px;
+  }
+  .intro h1 {
+    font-size: 23px;
+  }
+  .tabs button {
+    font-size: 13px;
+  }
+  .chart-meta {
+    font-size: 11.75px;
+    gap: 5px;
+  }
+  .legend {
+    font-size: 11.5px;
+    gap: 11px;
+  }
+  .legend span {
+    gap: 5px;
+  }
+  .legend i {
+    width: 7px;
+    height: 7px;
+  }
+  .chart text {
+    font-size: 10px;
+  }
+  .metrics span {
+    font-size: 11.5px;
+    gap: 4px;
+  }
+  .metrics svg {
+    width: 13px;
+    height: 13px;
+  }
+  .metrics strong {
+    font-size: 23px;
+  }
+  .metrics strong small {
+    font-size: 14px;
+  }
+  .metrics > div + div {
+    padding-left: 3.8vw;
+  }
+  .insight {
+    font-size: 12.5px;
+  }
+  .summary-list > div {
+    gap: 10px;
+    grid-template-columns: 1.7fr 1fr 45px;
+  }
+  .service-panel .filters .pick {
+    min-height: 35px;
+  }
+  .specific-day {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .date-field {
+    padding: 0 8px;
+  }
+  .heat-row,
+  .heat-ticks {
+    gap: 2px;
+    grid-template-columns: 29px repeat(24, minmax(0, 1fr));
+  }
+  .heat-row button {
+    min-height: 20px;
+    aspect-ratio: auto;
+  }
+  .service-panel .row .pick {
+    max-width: 58%;
+  }
+  .segments button {
+    padding: 8px;
+  }
+  .map-credit {
+    font-size: 8px;
+  }
+  .map-layers button {
+    padding: 0 7px;
+  }
+  .map-zone:not(.expanded) .map-layers svg {
+    width: 13px;
+    height: 13px;
+  }
+  .map-label:not(.tag) span {
+    max-width: 140px;
+    font-size: 11px;
+  }
+  .map-zone.expanded .map-bottom {
+    left: 10px;
+  }
+  .map-zone.expanded .map-tools {
+    right: 10px;
+  }
+  .map-zone.expanded .map-layers {
+    gap: 1px;
+  }
+  .map-zone.expanded .map-layers button {
+    font-size: 11px;
+  }
+  .search-dialog {
+    width: 100%;
+    max-width: 100%;
+    border-radius: 0;
+    margin: 0 auto auto;
+    border: none;
+  }
+  .search-dialog[open] {
+    height: 100dvh;
+    min-height: 0;
+    max-height: 100dvh;
+  }
+  .dialog-head,
+  .search-dialog .dialog-head {
+    padding: 11px 14px 10px 18px;
+  }
+  .search-bar {
+    margin: 0 16px;
+  }
+  .suggestions {
+    padding: 0 16px 12px;
+  }
+  .suggestions button {
+    min-height: 33px;
+  }
+  .search-filters {
+    gap: 6px;
+    margin: 12px 16px;
+  }
+  .search-filters .pick {
+    font-size: 12px;
+    padding-inline: 8px;
+  }
+  .search-filters .btn {
+    padding-inline: 9px;
+  }
+  .search-filters .btn span {
+    display: none;
+  }
+  .search-list {
+    padding: 5px 8px 30px;
+  }
+  .search-hit {
+    gap: 10px;
+    padding: 10px;
+  }
+  .search-hit .route-chip {
+    width: 64px;
+    font-size: 11px;
+  }
+  .search-hit b {
+    font-size: 13px;
+  }
+  .search-hit small {
+    font-size: 11px;
+  }
+  .dialog-body {
+    padding: 17px;
+  }
+  .guide-summary {
+    gap: 7px;
+    padding: 12px;
+    font-size: 11px;
+  }
+  .guide-summary b {
+    font-size: 18px;
+  }
+  .quick-ranges .btn {
+    font-size: 11px;
+    padding: 0 8px;
+  }
+  .month-range {
+    gap: 8px;
+  }
+  .month-range .pick {
+    padding: 0 9px;
+  }
+  .month-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .rank-panel .toolbar .pick {
+    flex: 1 1 43%;
+    justify-content: space-between;
+  }
+  .rank-panel .toolbar .pick:first-child {
+    flex-basis: 100%;
+  }
+  .rank-panel .toolbar .link-btn {
+    margin-left: auto;
+  }
+  .rank-title {
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 17px 0 12px;
+  }
+  .rank-title .small-search {
+    order: 3;
+    max-width: none;
+  }
+  .ranking-table th {
+    font-size: 11.5px;
+  }
+  .ranking-table th button {
+    gap: 2px;
+    white-space: normal;
+    text-align: right;
+    justify-content: flex-end;
+  }
+  .ranking-table td,
+  .ranking-table th {
+    padding: 7px 4px;
+  }
+  .ranking-table td:first-child,
+  .ranking-table th:first-child {
+    width: 28px;
+    padding-left: 5px;
+    font-size: 11px;
+  }
+  .ranking-table td:last-child {
+    width: 34px;
+    padding-right: 3px;
+  }
+  .ranking-table .icon-button {
+    width: 30px;
+  }
+  .rank-route {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .rank-route .route-chip {
+    font-size: 12px;
+  }
+  .rank-route span:last-child {
+    max-width: 100%;
+    font-size: 11px;
+  }
+  .bar-cell {
+    min-width: 84px;
+  }
+  .bar-cell b {
+    font-size: 11.5px;
+    padding-right: 5px;
+  }
+  .compare-chart .row h2 {
+    font-size: 16px;
+  }
+  .compare-chart .pick {
+    font-size: 12px;
+    flex: none;
+    padding-inline: 9px;
+  }
+  .compare-table :is(td, th) {
+    font-size: 12px;
+    padding: 8px;
+  }
+  .compare-table td:first-child {
+    white-space: normal;
+    min-width: 88px;
+  }
+  .compare-table th button {
+    gap: 3px;
+    font-size: 12px;
+  }
+  .compare-table th button svg {
+    display: none;
+  }
+  .compare-last .minor {
+    font-size: 12px;
+  }
+}
+@media (max-width: 380px) {
+  :root {
+    --pad: 14px;
+  }
+  .brand {
+    font-size: 17px;
+    gap: 7px;
+  }
+  .header-right {
+    gap: 2px;
+  }
+  .search-open {
+    font-size: 12.5px;
+    gap: 9px;
+  }
+  .route-type {
+    font-size: 11px;
+    gap: 5px;
+  }
+  .route-meta .icon-button {
+    width: 33px;
+    height: 33px;
+  }
+  .route-chip {
+    font-size: 14px;
+  }
+  .intro h1 {
+    font-size: 21px;
+  }
+  .metrics span {
+    font-size: 11px;
+  }
+  .metrics svg {
+    display: none;
+  }
+  .metrics strong {
+    font-size: 21px;
+  }
+  .tabs {
+    gap: 8px;
+  }
+  .tabs button {
+    font-size: 12px;
+  }
+  .chart-meta {
+    flex-wrap: wrap;
+    row-gap: 9px;
+  }
+  .map-layers button svg {
+    display: none;
+  }
+  .map-dir > svg:first-child {
+    display: none;
+  }
+  .schedule .segments button {
+    font-size: 11px;
+  }
+  .main-header {
+    gap: 6px;
+  }
+  .compare-table :is(td, th) {
+    font-size: 11px;
+    padding-inline: 5px;
+  }
+}
+@media (max-height: 620px) {
+  .suggestions {
+    display: none;
+  }
+  .search-dialog .dialog-head {
+    padding-block: 5px;
+  }
+  .search-filters {
+    margin-block: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+@media (min-width: 831px) and (max-width: 1020px) {
+  .map-layers button svg {
+    display: none;
+  }
+  .map-layers button {
+    padding: 0 8px;
+  }
+  .map-layers {
+    gap: 1px;
+  }
+}
+@media (max-width: 480px) {
+  .map-layers button svg {
+    display: none;
+  }
+  .map-zone .map-layers button {
+    font-size: 11px;
+    padding-inline: 7px;
+  }
+  .speed-key {
+    gap: 8px;
+  }
+  .speed-key span {
+    gap: 3px;
+  }
+  .segment-card {
+    left: 12px;
+    bottom: 23px;
+    padding: 5px 11px 10px;
+    width: calc(100% - 70px);
+  }
+  .segment-card p,
+  .segment-card > div {
+    font-size: 12px;
+  }
+  .segment-card > div {
+    gap: 6px;
+  }
+}
+@media (max-width: 350px) {
+  .map-zone:not(.expanded) .map-layers button,
+  .map-zone.expanded .map-layers button {
+    font-size: 10.5px;
+    padding-inline: 6px;
+  }
+  .map-zone .map-bottom {
+    left: 6px;
+  }
+}
+.map-top .pick.float {
+  border: 0;
+  box-shadow: var(--shadow);
+}
+@media (max-width: 830px) {
+  .map-zone.layer-boardings:not(.expanded),
+  .map-zone.layer-speeds:not(.expanded),
+  .map-zone.layer-network:not(.expanded) {
+    height: clamp(315px, 40svh, 403px);
+  }
+  .map-zone:not(.expanded) .network-key {
+    display: none;
+  }
+  .map-zone:not(.expanded) .map-top .pick.float {
+    min-height: 35px;
+  }
+  .map-zone:not(.expanded) .map-top .pick span {
+    font-size: 11px;
+    font-weight: 600;
+  }
+}
