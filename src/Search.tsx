@@ -14,9 +14,9 @@ import type { SearchMode } from './context'
 import { Dialog, IconButton, RouteChip, Select } from './controls'
 import { useData } from './data'
 import { boroughs, kinds, kindLabel, routeKey, stopLabel } from './model'
-import type { Route, StationIndex } from './model'
+import type { Route, StationIndex, RankingData } from './model'
 import { matches, openRoute } from './state'
-import { question } from './questions'
+import { question, answer } from './questions'
 
 type Hit = { r: Route; sid?: number; name?: string }
 const choices = (all: string, list: string[]) =>
@@ -32,7 +32,15 @@ export function Search({ mode, close }: { mode: SearchMode; close: () => void })
   const compare = mode.kind === 'compare'
   const term = text.trim()
   const stationData = useData<StationIndex>(term.length >= 2 && !compare ? 'stations' : null)
-  const parsed = !compare && !area && !kind && !saved ? question(term, index, page) : null
+  const parsed = useMemo(
+    () => (!compare && !area && !kind && !saved ? question(term, index, page) : null),
+    [term, compare, area, kind, saved, index, page],
+  )
+  const stats = useData<RankingData>(parsed && parsed.intent !== 'navigate' ? 'rank' : null)
+  const reply = useMemo(
+    () => (parsed && stats.data ? answer(parsed, index, page, stats.data) : ''),
+    [parsed, index, page, stats.data],
+  )
   const available = useMemo(
     () =>
       index.routes.filter(
@@ -204,6 +212,11 @@ export function Search({ mode, close }: { mode: SearchMode; close: () => void })
               <SearchCheck size={21} />
               <span>
                 <b>{parsed.title}</b>
+                {reply && (
+                  <strong className="quick-answer" aria-live="polite">
+                    {reply}
+                  </strong>
+                )}
                 <small>{parsed.scope}</small>
               </span>
               <ArrowRight size={17} />

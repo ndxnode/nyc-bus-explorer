@@ -192,3 +192,42 @@ test('main screens pass automated color and accessibility rules', async ({ page 
     expect(violations.map((v) => ({ id: v.id, targets: v.nodes.map((n) => n.target) }))).toEqual([])
   }
 })
+
+test('instant answers match the selected date window', async ({ page }) => {
+  await go(page)
+  await page.locator('.search-open').click()
+  const field = page.getByRole('combobox', { name: 'Search routes' })
+  await field.fill('S78 weekday ridership in October')
+  await expect(page.locator('.quick-answer')).toHaveText('63,687 total · 2,895 per day')
+  await field.fill('M15 vs M15-SBS')
+  await expect(page.locator('.quick-answer')).toContainText('19,749')
+  await field.fill('When is the S78 busiest in October?')
+  await expect(page.locator('.quick-answer')).toHaveText('Weekdays 7 AM · Weekends 4 PM')
+  await field.press('Enter')
+  await expect(page.locator('.insight')).toContainText('4 PM')
+  await page.getByRole('button', { name: 'Network', exact: true }).click()
+  await page.getByLabel('Network borough').selectOption('Manhattan')
+  await expect(page).toHaveURL(/mapArea=Manhattan/)
+})
+
+test('local map preserves route, speed and network interactions without WebGL', async ({ page }) => {
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext
+    Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', {
+      value: function (this: HTMLCanvasElement, id: string, ...args: unknown[]) {
+        return id.startsWith('webgl') ? null : Reflect.apply(original, this, [id, ...args])
+      },
+    })
+  })
+  await go(page, '?route=M15-SBS')
+  await expect(page.locator('svg.simple-map')).toBeVisible()
+  await expect(page.locator('svg.simple-map circle').first()).toBeVisible()
+  await page.getByRole('button', { name: 'Speeds', exact: true }).click()
+  await page.locator('.segment-row').first().click()
+  await expect(page.locator('.segment-card')).toContainText('mph')
+  await page.getByRole('button', { name: 'Full route', exact: true }).click()
+  await page.getByRole('button', { name: 'Network', exact: true }).click()
+  await page.getByLabel('Network borough').selectOption('Manhattan')
+  await expect(page.locator('svg.simple-map polyline').first()).toBeVisible()
+  await expect(page.locator('svg.simple-map polyline title').first()).toBeAttached()
+})

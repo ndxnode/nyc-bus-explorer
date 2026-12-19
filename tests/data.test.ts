@@ -14,7 +14,7 @@ import {
 } from '../src/analytics'
 import type { Counts, Geography, HistoryData, Index, RankingData, Timetable } from '../src/model'
 import { clock, identify, timeText } from '../src/model'
-import { question } from '../src/questions'
+import { answer, question } from '../src/questions'
 import { defaults, matches, parsePage, urlFor } from '../src/state'
 import { matchSegments } from '../src/segments'
 import type { SegmentData } from '../src/segments'
@@ -171,5 +171,19 @@ describe('Search and sharing', () => {
     })
     expect(q('Where is the B62 slowest?')).toMatchObject({ route: 'B62', layer: 'speeds' })
     expect(q('B999 busiest time')).toBeUndefined()
+  })
+})
+
+describe('Instant answers', () => {
+  it('binds the reply to the actual query, route and period', () => {
+    const q = (s: string) => answer(question(s, index, initial)!, index, initial, table)
+    expect(q('When is the S78 busiest in October?')).toBe('Weekdays 7 AM · Weekends 4 PM')
+    expect(q('S78 weekday ridership in October')).toBe('63,687 total · 2,895 per day')
+    expect(q('S78 on weekends at 4 PM in October')).toContain('119 average boardings')
+    expect(q('Which bus is busiest in Queens?')).toContain('Q25  14,323')
+    expect(q('M15 vs M15-SBS')).toContain('19,749')
+    expect(q('M15-SBS average speed')).toBe('7.8 mph')
+    expect(q('Q70 weekend boardings')).toMatch(/Fare-free/)
+    expect(question('S78 riders December 2026', index, initial)).toBeNull()
   })
 })

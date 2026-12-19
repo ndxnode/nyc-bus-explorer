@@ -886,3 +886,16 @@ th button {
     background: #f6f8fd;
   }
 }
+.quick-answer {
+  color: #1748bf;
+  font-size: 14px;
+  letter-spacing: -0.012em;
+  line-height: 1.5;
+  font-weight: 670;
+}
+.search-hit.question {
+  border: 1px solid #d4e2ff;
+  padding-top: 14px;
+  padding-bottom: 14px;
+  margin-top: 3px;
+}

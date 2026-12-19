@@ -15,7 +15,7 @@ When is a bus busiest? Where does it slow down? Does Select Bus Service perform 
 | Where does the B62 run slowly? | [GPS segment speeds](https://ndxnode.github.io/nyc-bus-explorer/?route=B62&tab=service&layer=speeds) | Select a stretch, change the time band, then reverse direction. |
 | Did the S78 have a different rush hour on weekends? | [October 2026](https://ndxnode.github.io/nyc-bus-explorer/?route=S78&month=2026-10) | Compare the hourly curves and the day-of-week heatmap. |
 
-Press **/** or **⌘/Ctrl + K** to search. Enter a route, stop ID, street or neighborhood. A small set of question patterns also opens the corresponding filters. For example, try `fastest Brooklyn buses on weekends`. The search shows the filters it understood before navigating.
+Press **/** or **⌘/Ctrl + K** to search. Enter a route, stop ID, street or neighborhood. A small set of question patterns also opens the corresponding filters. Try `fastest Brooklyn buses on weekends`. Search previews the answer and the filters it understood before you open a chart. For example, `S78 weekday ridership in October` returns 63,687 total boardings and 2,895 per weekday.
 
 ## Findings
 
@@ -28,7 +28,7 @@ The S78 illustrates why dates matter. Weekday boardings peaked at **7 AM** in Oc
 - **Python, SQL and DuckDB** process 102,492,000 hourly fare-class records, 34,826,092 stop-counter rows and 5,796,937 GPS segment aggregates. The pipeline keeps the counts behind service ratios so combined metrics use appropriate weights.
 - **GTFS and Shapely** connect 345 scheduled routes, 1,507 trip patterns, 130,119 trips on three sample dates and 13,463 stop IDs. A spatial join enables neighborhood search across all five boroughs.
 - **TypeScript, React and MapLibre** render the interactive map, charts, heatmaps, comparisons and CSV downloads. The browser fetches detailed series by route. Rankings and comparisons use a separate monthly summary.
-- **GitHub Pages** serves the site as static files. Search runs locally, shared URLs encode the selected view and bookmarks stay in browser storage. Background streets and labels use OpenFreeMap.
+- **GitHub Pages** serves the site as static files. Search runs locally, shared URLs encode the selected view and bookmarks stay in browser storage. Background streets and labels use OpenFreeMap. If tiles or WebGL are unavailable, a local SVG map preserves the route paths, stops, speed sections and borough filters.
 
 The snapshot covers **December 1, 2025 – November 30, 2026**. The schedule tab uses **November 17, 21 and 22, 2026**. Use [MTA Bus Time](https://bustime.mta.info/) for current arrivals.
 
