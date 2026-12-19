@@ -1,0 +1,13 @@
+.DS_Store
+.cache/
+.venv/
+__pycache__/
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+*.tsbuildinfo
+.env*
+!.env.example
+.ruff_cache/
