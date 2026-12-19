@@ -111,9 +111,11 @@ def read_feed(key):
                 direction["paths"][(t["shape_id"], t["trip_headsign"], seq)] += len(days)
                 for day in days:
                     direction["tripCount"][day] += 1
-                for row in visits:
+                for i, row in enumerate(visits):
                     board = direction["stops"][int(row[3])]
-                    if row[5] == "1":
+                    # GTFS can leave the default pickup flag at a terminal. A
+                    # final arrival has no onward departure on this trip.
+                    if i == len(visits) - 1 or row[5] == "1":
                         continue
                     h, m, s = map(int, row[2].split(":"))
                     for day in days:
